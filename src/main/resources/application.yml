@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: note-log
+  datasource:
+    # 로컬에서는 compose.yaml의 MySQL에 자동 연결돼요. 배포 환경에서는 환경 변수로 지정하세요.
+    url: ${DB_URL:jdbc:mysql://localhost:3306/notelog}
+    username: ${DB_USERNAME:notelog}
+    password: ${DB_PASSWORD:notelog}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true

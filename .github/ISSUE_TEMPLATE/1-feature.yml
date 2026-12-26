@@ -1,0 +1,38 @@
+name: 기능
+description: 새 기능이나 기존 기능 개선을 시나리오로 정리합니다.
+title: "Feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 배경
+      description: 왜 필요한지, 지금 무엇이 불편한지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 시나리오
+      description: 사용자가 무엇을 하는지 순서대로 적어 주세요. 이 흐름이 모두 동작하면 이슈를 닫습니다.
+      placeholder: |
+        1. 사용자가 메인에서 [+ 새 노트]를 누른다
+        2. 제목, 본문, 카테고리, 태그를 입력하고 저장한다
+        3. 메인 목록에 방금 쓴 노트가 보인다
+    validations:
+      required: true
+  - type: textarea
+    id: todo
+    attributes:
+      label: 할 일
+      placeholder: |
+        - [ ] 
+    validations:
+      required: false
+  - type: textarea
+    id: references
+    attributes:
+      label: 참고
+      description: 관련 이슈, 이번에 하지 않는 것, 화면 흐름 등 필요한 것만 적어 주세요.
+    validations:
+      required: false

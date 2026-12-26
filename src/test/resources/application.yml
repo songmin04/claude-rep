@@ -1,0 +1,9 @@
+# 테스트는 MySQL 없이 메모리 DB(H2)로 실행해요.
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=MySQL
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

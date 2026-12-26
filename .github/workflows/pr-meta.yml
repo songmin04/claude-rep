@@ -1,0 +1,47 @@
+name: PR meta
+
+# PR을 열 때 작성자를 담당자로 넣고, 제목 유형으로 라벨을 붙인다
+on:
+  pull_request:
+    types: [opened, reopened, edited]
+
+permissions:
+  pull-requests: write
+  issues: write   # PR 라벨은 이슈 API로 붙는다
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    # 본문만 고친 edited는 건너뛰고, 제목을 고쳤을 때만 라벨을 다시 본다
+    if: ${{ github.event.action != 'edited' || github.event.changes.title != null }}
+    steps:
+      - name: Assign author and label by title type
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+          # 제목은 명령에 끼워 넣지 않고 환경 변수로만 읽는다
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -euo pipefail
+
+          if [ "$AUTHOR_TYPE" != "Bot" ]; then
+            gh pr edit "$PR" --repo "$REPO" --add-assignee "$AUTHOR"
+          fi
+
+          case "$TITLE" in
+            Feat:*|Design:*)                  label=enhancement ;;
+            Fix:*)                            label=bug ;;
+            Docs:*)                           label=documentation ;;
+            Test:*)                           label=test ;;
+            Refactor:*)                       label=refactor ;;
+            Chore:*|Style:*|Rename:*|Remove:*) label=chore ;;
+            *)                                label="" ;;
+          esac
+
+          # 붙이기만 하고 지우지 않는다
+          if [ -n "$label" ]; then
+            gh pr edit "$PR" --repo "$REPO" --add-label "$label"
+          fi

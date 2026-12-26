@@ -1,0 +1,29 @@
+name: 버그
+description: 예상과 다르게 동작하는 문제를 기록합니다.
+title: "Fix: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 문제
+      description: 어떻게 돼야 하는데 실제로는 어떻게 되는지 적어 주세요.
+      placeholder: 노트의 카테고리를 바꿔 저장하면 새 카테고리 목록에 보여야 하는데, 이전 카테고리에 그대로 남아 있다.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 단계
+      placeholder: |
+        1. 메인에서 노트를 눌러 카테고리를 바꾸고 저장한다
+        2. 새 카테고리의 노트 목록을 본다
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: 참고
+      description: 발생 환경(로컬·배포 서버), 브라우저, 스크린샷, 에러 로그 등
+    validations:
+      required: false
